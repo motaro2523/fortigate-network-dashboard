@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  fortigate-dashboard:
+    build: .
+    container_name: fortigate-dashboard
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TZ=Asia/Bangkok
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
